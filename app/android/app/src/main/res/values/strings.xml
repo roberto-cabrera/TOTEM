@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">TOTEM</string>
+    <string name="title_activity_main">TOTEM</string>
+    <string name="package_name">app.totem.estudio</string>
+    <string name="custom_url_scheme">app.totem.estudio</string>
+</resources>

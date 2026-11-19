@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>TOTEM promo</title>
+<style>
+  @font-face { font-family: 'Bricolage'; src: url('../../node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2') format('woff2'); font-weight: 200 800; }
+  :root { --ground: #121a17; --raise: #19221f; --line: #2c3632; --ink: #f1ece2; --ink-2: #b9bdaf; --ember: #e9a94f; --water: #8fcfd8; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; }
+  body { background: var(--ground); color: var(--ink); font-family: 'Segoe UI', system-ui, sans-serif; }
+  .slide { position: relative; width: 100vw; height: 100vh; overflow: hidden; padding: 64px 72px; display: grid; }
+  .display { font-family: 'Bricolage', sans-serif; letter-spacing: -0.025em; }
+  /* textura discreta: curvas de nivel de un campo de noche */
+  .slide::before {
+    content: ''; position: absolute; inset: -20%; opacity: 0.07; pointer-events: none;
+    background: repeating-radial-gradient(circle at 78% 30%, transparent 0 46px, var(--ember) 47px 48px);
+    mask-image: radial-gradient(circle at 78% 30%, black 0%, transparent 62%);
+  }
+  .kicker-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .pill { border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; color: var(--ink-2); font-size: 17px; background: var(--raise); }
+  .shot { border-radius: 14px; box-shadow: 0 40px 80px -30px rgba(0,0,0,0.75), 0 0 0 1px rgba(255,255,255,0.06); display: block; }
+  .phone { border-radius: 38px; border: 10px solid #0a0f0d; box-shadow: 0 40px 80px -24px rgba(0,0,0,0.8), 0 0 0 1px rgba(255,255,255,0.08); display: block; background: #0a0f0d; }
+  h1 { font-size: 64px; line-height: 1.02; font-weight: 680; }
+  h2 { font-size: 58px; line-height: 1.04; font-weight: 660; max-width: 11ch; }
+  p.lead { font-size: 23px; line-height: 1.5; color: var(--ink-2); max-width: 30ch; margin-top: 22px; }
+  .accent { color: var(--ember); }
+  ul.points { list-style: none; padding: 0; margin-top: 30px; display: grid; gap: 14px; }
+  ul.points li { font-size: 20px; color: var(--ink); display: flex; gap: 12px; align-items: baseline; }
+  ul.points li::before { content: ''; width: 9px; height: 9px; border-radius: 3px; background: var(--ember); flex: none; transform: translateY(-2px); }
+  .brand { display: flex; align-items: center; gap: 16px; }
+  .brand img { width: 64px; height: 64px; }
+  .brand span { font-family: 'Bricolage'; font-size: 34px; font-weight: 700; letter-spacing: 0.14em; }
+  .animals { display: flex; gap: 22px; margin-top: 34px; align-items: flex-end; }
+  .animals svg { width: 50px; height: 50px; color: #5d6a64; }
+  .animals svg.on { color: var(--ember); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+  const q = new URLSearchParams(location.search);
+  const S = (name) => `${q.get('shots')}/${name}.png`;
+  const slide = q.get('slide');
+  let animals = []; // [{id, size, body}]: los inyecta render.cjs
+  const animalRow = (onUpTo) => `<div class="animals">${animals.map((a, i) =>
+    `<svg viewBox="0 0 ${a.size} ${a.size}" class="${i <= onUpTo ? 'on' : ''}" style="width:${40 + i * 6}px;height:${40 + i * 6}px">${a.body}</svg>`).join('')}</div>`;
+
+  const build = () => ({
+    hero: `
+      <div class="slide" style="grid-template-columns: 1fr 1.25fr; align-items: center; gap: 40px;">
+        <div style="position:relative; z-index:1">
+          <div class="brand"><img src="../../public/logo.png" /><span>TOTEM</span></div>
+          <h1 class="display" style="margin-top:34px">Take your mind<br/>to the <span class="accent">next level.</span></h1>
+          <p class="lead">The focus timer that blocks distractions and turns every hour of study into a growing totem.</p>
+          <div class="kicker-row" style="margin-top:30px"><span class="pill">Windows</span><span class="pill">Android</span><span class="pill">Web + extension</span><span class="pill">Free &amp; open source</span></div>
+        </div>
+        <div style="position:relative; height:100%;">
+          <img class="shot" src="${S('desktop-dark-focus')}" style="position:absolute; width:118%; top:50%; left:4%; transform: translateY(-58%);" />
+          <img class="phone" src="${S('mobile-dark-session')}" style="position:absolute; width:31%; bottom:-6%; right:-2%;" />
+        </div>
+      </div>`,
+    block: `
+      <div class="slide" style="grid-template-columns: 1fr 1fr; align-items: center; gap: 30px;">
+        <div style="position:relative; z-index:1">
+          <h2 class="display">Block what <span class="accent">distracts</span> you.</h2>
+          <p class="lead">Phone apps, desktop programs and websites stay out of the way until your session ends.</p>
+          <ul class="points">
+            <li>Strict Mode: no cancelling, no skipping breaks</li>
+            <li>Force-closing TOTEM invalidates the session</li>
+            <li>Without Strict Mode, every escape is subtracted</li>
+          </ul>
+        </div>
+        <div style="position:relative; height:100%;">
+          <img class="phone" src="${S('mobile-dark-focus')}" style="position:absolute; width:41%; top:4%; left:4%;" />
+          <img class="phone" src="${S('mobile-dark-session')}" style="position:absolute; width:41%; top:12%; left:52%;" />
+        </div>
+      </div>`,
+    totem: `
+      <div class="slide" style="grid-template-columns: 1fr 1fr; align-items: center; gap: 30px;">
+        <div style="position:relative; z-index:1">
+          <h2 class="display">Every hour grows your <span class="accent">totem.</span></h2>
+          <p class="lead">Seven animals, from Ant to Elephant. Only validated study counts, and you always see exactly how much is left.</p>
+          ${animalRow(1)}
+        </div>
+        <div style="position:relative; height:100%;">
+          <img class="phone" src="${S('mobile-dark-totem')}" style="position:absolute; width:41%; top:2%; left:8%;" />
+          <img class="phone" src="${S('mobile-light-stats')}" style="position:absolute; width:41%; top:14%; left:55%;" />
+        </div>
+      </div>`,
+    sound: `
+      <div class="slide" style="grid-template-columns: 0.85fr 1.3fr; align-items: center; gap: 40px;">
+        <div style="position:relative; z-index:1">
+          <h2 class="display">Sound that keeps you <span class="accent">in the zone.</span></h2>
+          <p class="lead">Seamless loops of rain, fire, waves, birds and five focus noises, including an exact replica of the classic Pomodoro blue noise. Every sound has its own volume.</p>
+        </div>
+        <div style="position:relative; height:100%;">
+          <img class="shot" src="${S('desktop-light-sounds')}" style="position:absolute; width:112%; top:50%; left:0; transform: translateY(-50%);" />
+        </div>
+      </div>`,
+    platforms: `
+      <div class="slide" style="grid-template-rows: auto 1fr; gap: 20px; text-align:center; justify-items:center;">
+        <div style="position:relative; z-index:1">
+          <h2 class="display" style="max-width:none">Your study, <span class="accent">everywhere.</span></h2>
+          <p class="lead" style="max-width:44ch; margin-left:auto; margin-right:auto">Windows, Android and a single-file web version with a browser extension. No accounts, no tracking: everything stays on your device.</p>
+        </div>
+        <div style="position:relative; width:100%; height:100%;">
+          <img class="shot" src="${S('desktop-dark-stats')}" style="position:absolute; width:62%; left:9%; top:6%;" />
+          <img class="phone" src="${S('mobile-light-focus')}" style="position:absolute; width:19%; left:66%; top:0;" />
+        </div>
+      </div>`,
+  });
+  window.renderSlide = (a) => {
+    animals = a;
+    document.getElementById('root').innerHTML = build()[slide] || 'unknown slide';
+    // esperar fuente e imágenes, como mucho 3 s
+    return Promise.race([
+      Promise.all([document.fonts.ready, ...[...document.images].map((i) => i.decode().catch(() => {}))]),
+      new Promise((r) => setTimeout(r, 3000)),
+    ]).then(() => 'ready');
+  };
+</script>
+</body>
+</html>

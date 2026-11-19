@@ -1,0 +1,51 @@
+# ── Secretos: NUNCA se suben ─────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+keystore.properties
+local.properties
+
+# ── Dependencias ─────────────────────────────────────────────────────────
+node_modules/
+venv/
+.venv/
+__pycache__/
+
+# ── Compilaciones (los binarios van en GitHub Releases, no en Git) ───────
+app/dist/
+app/dist-html/
+app/release/
+entregables/
+*.apk
+*.aab
+*.exe
+*.zip
+
+# Android: salidas de Gradle y archivos copiados por Capacitor
+app/android/.gradle/
+app/android/build/
+app/android/app/build/
+app/android/capacitor-cordova-android-plugins/
+app/android/app/src/main/assets/public/
+app/android/app/src/main/assets/capacitor.config.json
+app/android/app/src/main/assets/capacitor.plugins.json
+app/android/app/src/main/res/xml/config.xml
+app/android/.idea/
+*.iml
+
+# ── Sistema y editores ───────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log
+npm-debug.log*
+
+# ── Herramientas locales del asistente (skills de terceros, configuración) ──
+.claude/
+
+# Archivos de la versión generados por tools/build-release.mjs
+release-assets/
