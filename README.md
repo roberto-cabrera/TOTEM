@@ -14,6 +14,7 @@ For **Windows**, **Android** and the **web**. Free, open source, and private by 
 [![Platforms](https://img.shields.io/badge/Windows%20%C2%B7%20Android%20%C2%B7%20Web-121a17?style=for-the-badge&labelColor=121a17)](#-download)
 [![Downloads](https://img.shields.io/github/downloads/roberto-cabrera/totem/total?style=for-the-badge&color=e9a94f&labelColor=121a17)](https://github.com/roberto-cabrera/totem/releases)
 
+[**▶ Try it online**](https://roberto-cabrera.github.io/TOTEM/) &nbsp;·&nbsp;
 [**⬇ Windows**](https://github.com/roberto-cabrera/totem/releases/latest/download/TOTEM-Setup.exe) &nbsp;·&nbsp;
 [**⬇ Android**](https://github.com/roberto-cabrera/totem/releases/latest/download/TOTEM.apk) &nbsp;·&nbsp;
 [**⬇ Web version**](https://github.com/roberto-cabrera/totem/releases/latest/download/TOTEM.html) &nbsp;·&nbsp;
@@ -101,7 +102,8 @@ A layout built for each screen: a sidebar and two columns on desktop, one-handed
 | **Windows 10/11** | [`TOTEM-Setup.exe`](https://github.com/roberto-cabrera/totem/releases/latest/download/TOTEM-Setup.exe) | Installer with a desktop shortcut |
 | Windows (portable) | [`TOTEM-Portable.exe`](https://github.com/roberto-cabrera/totem/releases/latest/download/TOTEM-Portable.exe) | Runs without installing |
 | **Android 8+** | [`TOTEM.apk`](https://github.com/roberto-cabrera/totem/releases/latest/download/TOTEM.apk) | Allow installing from that source when asked |
-| **Web** | [`TOTEM.html`](https://github.com/roberto-cabrera/totem/releases/latest/download/TOTEM.html) | One offline file. Open it in any modern browser |
+| **Web (online)** | [roberto-cabrera.github.io/TOTEM](https://roberto-cabrera.github.io/TOTEM/) | Nothing to install. Runs in your browser |
+| Web (offline) | [`TOTEM.html`](https://github.com/roberto-cabrera/totem/releases/latest/download/TOTEM.html) | One offline file. Open it in any modern browser |
 | Browser extension | [`totem-extension.zip`](https://github.com/roberto-cabrera/totem/releases/latest/download/totem-extension.zip) | Website blocking for the web version |
 
 > **Unsigned builds.** TOTEM isn't code-signed yet. Windows SmartScreen will warn you (**More info → Run anyway**), and Android will ask you to allow the install. The source of every build is in this repository.
