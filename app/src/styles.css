@@ -237,6 +237,10 @@ input[type='range'].slider {
 .session-stats strong { color: var(--ink); font-family: var(--display); font-size: 17px; font-weight: 600; display: block; }
 .session-sounds { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 22px 0 18px; }
 .session-actions { display: flex; flex-direction: column; gap: 10px; }
+.session-sounds-panel { position: fixed; inset: 0; z-index: 40; background: var(--ground); display: flex; flex-direction: column; padding-top: env(safe-area-inset-top); animation: fade 160ms ease-out; }
+.session-sounds-panel .screen { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
+.session-sounds-bar { display: flex; justify-content: space-between; align-items: center; padding: 10px var(--gutter) 0; }
+.clock-mini { font-family: var(--display); font-weight: 600; color: var(--ink-2); }
 .strict-note { text-align: center; color: var(--ink-3); font-size: 13px; padding: 10px 0; }
 
 .hold {

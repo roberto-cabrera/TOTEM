@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Lock, SkipForward, Square, Volume2, VolumeX } from 'lucide-react';
+import { ArrowLeft, AudioLines, Lock, SkipForward, Square, Volume2, VolumeX } from 'lucide-react';
 import { confirmPresence, skipBreak, startDistraction, stopFormally, tick } from '../lib/actions';
 import { audio } from '../lib/audio';
 import { guard } from '../lib/guard';
@@ -10,6 +10,7 @@ import { getState, useStore } from '../lib/store';
 import { SOUNDS } from '../lib/sounds';
 import type { BlockedApp } from '../lib/types';
 import { HoldButton, Sheet, useNow } from '../ui';
+import { Sounds } from './Sounds';
 
 function Clock({ text }: { text: string }) {
   return (
@@ -47,6 +48,7 @@ export function Session() {
   const [confirmStop, setConfirmStop] = useState(false);
   const [blocked, setBlocked] = useState<BlockedApp | null>(null);
   const [muted, setMuted] = useState<Record<string, boolean>>({});
+  const [showSounds, setShowSounds] = useState(false);
 
   useEffect(() => { tick(); }, [now]);
   // Windows: la decisión ante una app bloqueada se toma en esta ventana
@@ -72,7 +74,8 @@ export function Session() {
   const phase = s.mode === 'STOPWATCH' ? 'STUDY' : l.current?.type ?? 'STUDY';
   const wins = s.mode === 'TIMERS' ? blockWindows(s) : [];
   const next = l.current ? s.blocks[l.current.index + 1] : undefined;
-  const playing = s.soundIds.filter((id) => mixer.on[id] !== false);
+  // lo que suena ahora: incluye lo que se haya activado desde el panel de sonidos en plena sesión
+  const playing = Object.keys(mixer.on).filter((id) => mixer.on[id]);
 
   const toggleMute = (id: string) => {
     const m = !muted[id];
@@ -113,18 +116,19 @@ export function Session() {
           <div style={{ textAlign: 'right' }}><strong className="num">{s.distractions.length}</strong>{t.session.distractions}</div>
         </div>
 
-        {playing.length > 0 && (
-          <div className="session-sounds">
+        <div className="session-sounds">
             {playing.map((id) => (
               <button key={id} type="button" className="chip" aria-pressed={!muted[id]} onClick={() => toggleMute(id)}>
                 {muted[id] ? <VolumeX size={15} /> : <Volume2 size={15} />}
                 {t.sounds.names[id] ?? t.session.yourSound}
               </button>
             ))}
+            <button type="button" className="chip" onClick={() => setShowSounds(true)}>
+              <AudioLines size={15} /> {t.tabs.sounds}
+            </button>
           </div>
-        )}
 
-        <div className="session-actions" style={{ marginTop: playing.length ? 0 : 24 }}>
+        <div className="session-actions">
           {s.mode === 'TIMERS' && !s.strict && phase === 'BREAK' && (
             <button type="button" className="btn" onClick={skipBreak}><SkipForward size={17} /> {t.session.skipBreak}</button>
           )}
@@ -137,6 +141,16 @@ export function Session() {
           )}
         </div>
       </div>
+
+      {showSounds && (
+        <div className="session-sounds-panel" role="dialog" aria-modal="true" aria-label={t.tabs.sounds}>
+          <div className="session-sounds-bar">
+            <button type="button" className="btn btn-ghost" onClick={() => setShowSounds(false)}><ArrowLeft size={17} /> {t.common.back}</button>
+            <span className="clock-mini num">{fmtClock(s.mode === 'STOPWATCH' ? l.elapsedMs : l.remainingMs)}</span>
+          </div>
+          <Sounds />
+        </div>
+      )}
 
       {confirmStop && (
         <Sheet label={t.session.stopTitle} onClose={() => setConfirmStop(false)}>

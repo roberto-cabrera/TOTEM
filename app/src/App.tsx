@@ -28,9 +28,9 @@ const TABS: { id: Tab; Icon: typeof Timer }[] = [
   { id: 'focus', Icon: Timer },
   { id: 'sounds', Icon: AudioLines },
   ...(FEATURES.pack ? [{ id: 'pack' as Tab, Icon: Users }] : []),
-  ...(IS_WEB ? [{ id: 'download' as Tab, Icon: DownloadIcon }] : []),
   { id: 'totem', Icon: PawPrint },
   { id: 'stats', Icon: BarChart3 },
+  ...(IS_WEB ? [{ id: 'download' as Tab, Icon: DownloadIcon }] : []),
   { id: 'settings', Icon: Cog },
 ];
 

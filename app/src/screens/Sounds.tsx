@@ -27,7 +27,11 @@ export function Sounds() {
 
   const toggle = (id: string) => {
     const on = !getState().mixer.on[id]; // estado actual, no el del último render (doble toque rápido)
-    setState((x) => ({ ...x, mixer: { ...x.mixer, on: { ...x.mixer.on, [id]: on } } }));
+    setState((x) => ({
+      ...x, mixer: { ...x.mixer, on: { ...x.mixer.on, [id]: on } },
+      // en plena sesión, la sesión recuerda qué suena
+      active: x.active && { ...x.active, soundIds: on ? [...new Set([...x.active.soundIds, id])] : x.active.soundIds.filter((k) => k !== id) },
+    }));
     if (on) {
       audio.setMaster(mixer.master);
       audio.play(id, volumeOf(id)).catch(() => {
@@ -46,6 +50,12 @@ export function Sounds() {
     setState((x) => ({ ...x, mixer: { ...x.mixer, master: v } }));
     audio.ensure();
     audio.setMaster(v);
+  };
+
+  const setSetting = (patch: Partial<typeof settings>) => {
+    setState((x) => ({ ...x, settings: { ...x.settings, ...patch } }));
+    const st = getState();
+    if (st.active?.mode === 'TIMERS') audio.scheduleSession(st.active.startedAt, st.active.blocks, st.settings.breakBehavior, st.settings.chimeVolume);
   };
 
   const importFile = async (f: File) => {
@@ -142,11 +152,11 @@ export function Sounds() {
         <div className="mix-head"><div className="row-main">{t.sounds.chimeVolume}</div>
           <button type="button" className="btn btn-ghost" onClick={() => audio.previewChime('study_end', settings.chimeVolume)}>{t.sounds.test}</button></div>
         <Slider value={settings.chimeVolume} label={t.sounds.chimeVolume}
-          onChange={(v) => setState((x) => ({ ...x, settings: { ...x.settings, chimeVolume: v } }))} />
+          onChange={(v) => setSetting({ chimeVolume: v })} />
       </div>
       <p className="muted" style={{ margin: '14px 0 10px' }}>{t.sounds.duringBreaks}</p>
       <Segmented<BreakBehavior> value={settings.breakBehavior}
-        onChange={(v) => setState((x) => ({ ...x, settings: { ...x.settings, breakBehavior: v } }))}
+        onChange={(v) => setSetting({ breakBehavior: v })}
         options={[{ value: 'CONTINUE', label: t.sounds.keep }, { value: 'DUCK', label: t.sounds.duck }, { value: 'STOP', label: t.sounds.mute }]} />
       </aside></div>
     </div>
